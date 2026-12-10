@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Space_Mono, Water_Brush } from 'next/font/google';
+import Script from 'next/script';
 import Grain from '@/components/Grain';
 import CursorTrail from '@/components/CursorTrail';
 import ModeTransition from '@/components/ModeTransition';
@@ -68,6 +69,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Grain />
         <ModeTransition />
         <CursorTrail />
+        {/* BestPortfolio badge */}
+        <Script src="https://bestportfolio.in/badge.js" data-portfolio="aditya-vardhan" strategy="afterInteractive" />
       </body>
     </html>
   );
