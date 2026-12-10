@@ -1,13 +1,12 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
 
 const field = 'mt-2 block w-full rounded-lg border border-[#F3EBE0]/20 bg-[#1E1214] px-4 py-3 text-[15px] text-[#F3EBE0] outline-none transition focus:border-[#FF5A48] focus:ring-2 focus:ring-[#FF5A48]/30';
 
-function Form() {
+export default function LoginForm() {
   const router = useRouter();
-  const next = useSearchParams().get('next');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -18,6 +17,8 @@ function Form() {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     if (r.ok) {
+      // the page to go back to; read here so the form shows straight away, with no blank moment
+      const next = new URLSearchParams(window.location.search).get('next');
       router.replace(next?.startsWith('/admin') ? next : '/admin');
       router.refresh();
       return;
@@ -45,13 +46,5 @@ function Form() {
         {busy ? 'Signing in…' : 'Sign in →'}
       </button>
     </form>
-  );
-}
-
-export default function LoginForm() {
-  return (
-    <Suspense>
-      <Form />
-    </Suspense>
   );
 }

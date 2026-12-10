@@ -325,14 +325,14 @@ export default function AdminDashboard({ user, ready, crafts }: { user: string; 
       {/* top bar */}
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-[clamp(16px,3vw,32px)]">
-          <div className="flex items-center gap-3">
-            <Logo variant="mark" width={48} />
-            <div className="leading-tight">
-              <p className="m-0 font-display text-[18px] whitespace-nowrap">Content studio</p>
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <span className="shrink-0"><Logo variant="mark" width={40} /></span>
+            <div className="min-w-0 leading-tight">
+              <p className="m-0 truncate font-display text-[16px] sm:text-[18px]"><span className="hidden sm:inline">Content s</span><span className="sm:hidden">S</span>tudio</p>
               <p className="micro-caps m-0 hidden text-soft sm:block">Signed in as {user}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link href={`/work/${craft}`} target="_blank" className="label-caps rounded-full border border-line-strong px-3 py-2 whitespace-nowrap text-fg no-underline hover:bg-bg-2 sm:px-4">
               <span className="hidden sm:inline">View page</span><span className="sm:hidden">Site</span> ↗
             </Link>

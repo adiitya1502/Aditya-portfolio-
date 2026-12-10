@@ -15,10 +15,11 @@ import type { FilmFrame } from './three/FilmStrip';
  * is marked, eight photographs spread through the gallery. Each is cropped to a frame around its subject.
  */
 async function filmFrames(): Promise<FilmFrame[]> {
-  const [photos, videos, ai] = await Promise.all([listWorks('photo'), listWorks('video'), listWorks('ai')]);
+  const [photos, videos, ai, design] = await Promise.all([listWorks('photo'), listWorks('video'), listWorks('ai'), listWorks('design')]);
   const still = (src: string) => withTr(src, 'w-720,h-540,fo-auto');
   const item = (w: (typeof photos)[number]) => ({ src: w.src, w: w.w, h: w.h, title: w.title, poster: w.poster, secs: w.secs });
-  let pics: FilmFrame[] = photos.filter(p => p.film).map(p => ({ src: still(p.src), item: item(p) }));
+  // stills: marked photographs first, then marked design pieces
+  let pics: FilmFrame[] = [...photos, ...design].filter(p => p.film && !p.poster).map(p => ({ src: still(p.src), item: item(p) }));
   const films: FilmFrame[] = [...videos, ...ai].filter(v => v.film && v.poster).map(v => ({ src: still(v.poster!), secs: v.secs ?? 0, item: item(v) }));
   if (!pics.length && !films.length) {
     const n = Math.min(8, photos.length);
